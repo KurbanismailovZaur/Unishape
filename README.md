@@ -63,6 +63,8 @@ public sealed class ProgressDial : ShapeDrawer
 
 Use Unity Test Runner to run `Unishape.Tests` in Edit Mode and `Unishape.PlayTests` in Play Mode. Each pipeline passed 44 Edit Mode tests and 16 Play Mode tests in Unity 6000.7.0f1. See [profiling and tests](Documentation~/en/performance.md) or the [Notion guide](https://mashabela.notion.site/Performance-and-tests-43eb35befbee81dfa923e8fbc0c1d4fb).
 
+[Standalone benchmark and raw data](Benchmarks~/README.md) · [Результаты измерений](Documentation~/ru/performance.md)
+
 ## Guides
 
 - [English guide](Documentation~/en/README.md) · [Руководство на русском](Documentation~/ru/README.md)

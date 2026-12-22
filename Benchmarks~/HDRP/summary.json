@@ -1,0 +1,105 @@
+{
+  "machine": "6000.7.0f1 | HDRenderPipelineAsset | AMD Ryzen Threadripper 3990X 64-Core Processor  | NVIDIA GeForce RTX 3080 | Direct3D11 | Linear",
+  "runs": 3,
+  "samples_per_case": 2160,
+  "cases": {
+    "Color": {
+      "update_ms": {
+        "median": 0.11115,
+        "p95": 0.1747
+      },
+      "render_ms": {
+        "median": 1.9953,
+        "p95": 2.8617
+      },
+      "readback_ms": {
+        "median": 3.47655,
+        "p95": 4.4662
+      }
+    },
+    "Resize": {
+      "update_ms": {
+        "median": 0.2633,
+        "p95": 0.3967
+      },
+      "render_ms": {
+        "median": 2.1954,
+        "p95": 3.079
+      },
+      "readback_ms": {
+        "median": 3.87985,
+        "p95": 5.0241
+      }
+    },
+    "Discs": {
+      "update_ms": {
+        "median": 0.1464,
+        "p95": 0.2339
+      },
+      "render_ms": {
+        "median": 1.62415,
+        "p95": 2.6757
+      },
+      "readback_ms": {
+        "median": 3.3123,
+        "p95": 4.4266
+      }
+    },
+    "Lines": {
+      "update_ms": {
+        "median": 0.1565,
+        "p95": 0.243
+      },
+      "render_ms": {
+        "median": 1.62715,
+        "p95": 2.4672
+      },
+      "readback_ms": {
+        "median": 3.1428,
+        "p95": 4.1213
+      }
+    },
+    "Mixed": {
+      "update_ms": {
+        "median": 0.14925,
+        "p95": 0.2283
+      },
+      "render_ms": {
+        "median": 1.60095,
+        "p95": 2.4494
+      },
+      "readback_ms": {
+        "median": 3.1032,
+        "p95": 4.0148
+      }
+    },
+    "Paths": {
+      "update_ms": {
+        "median": 0.0666,
+        "p95": 0.1176
+      },
+      "render_ms": {
+        "median": 1.83035,
+        "p95": 2.6466
+      },
+      "readback_ms": {
+        "median": 3.3213,
+        "p95": 4.343
+      }
+    },
+    "Spheres": {
+      "update_ms": {
+        "median": 0.1095,
+        "p95": 0.1923
+      },
+      "render_ms": {
+        "median": 1.55865,
+        "p95": 2.5336
+      },
+      "readback_ms": {
+        "median": 3.0798,
+        "p95": 4.0655
+      }
+    }
+  }
+}
