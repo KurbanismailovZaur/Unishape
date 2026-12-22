@@ -15,7 +15,7 @@ Start with a scene that resembles your project. Keep the camera, resolution, qua
 
 In your project's `Packages/manifest.json`, include `com.codomaster.unishape` in the `testables` array. Keep other packages already listed there. Open Unity Test Runner and run `Unishape.Tests` in Edit Mode and `Unishape.PlayTests` in Play Mode. Configure the render pipeline before running pixel tests.
 
-On Unity 6000.7.0f1 each pipeline passed 44 Edit Mode tests and 16 Play Mode tests. The allocation test first detects deliberate allocations. It then verifies zero recorded main-thread GC allocation events during warmed component edits, command submission and path reuse. This check covers the measured code section only.
+On Unity 6000.7.0f1 each pipeline passed 46 Edit Mode tests and 17 Play Mode tests. The allocation test first detects deliberate allocations. It then verifies zero recorded main-thread GC allocation events during warmed component edits, command submission and path reuse. This check covers the measured code section only.
 
 ## Unishape 1.0.0 in a standalone Player
 
@@ -27,13 +27,13 @@ Each pipeline ran in three separate processes, one at a time. Each process cycle
 
 | Workload | URP median | URP p95 | HDRP median | HDRP p95 |
 | --- | --- | --- | --- | --- |
-| 192 panels, color | 0.494 | 0.702 | 1.995 | 2.862 |
-| 192 panels, size, border and color | 0.664 | 0.926 | 2.195 | 3.079 |
-| 256 discs | 0.350 | 0.573 | 1.624 | 2.676 |
-| 256 lines | 0.365 | 0.560 | 1.627 | 2.467 |
-| 256 mixed primitives | 0.355 | 0.556 | 1.601 | 2.449 |
-| 48 filled and outlined paths | 0.522 | 0.812 | 1.830 | 2.647 |
-| 256 spheres | 0.318 | 0.517 | 1.559 | 2.534 |
+| 192 panels, color | 0.461 | 0.624 | 1.951 | 2.739 |
+| 192 panels, size, border and color | 0.632 | 0.912 | 2.039 | 2.906 |
+| 256 discs | 0.328 | 0.477 | 1.498 | 2.384 |
+| 256 lines | 0.324 | 0.464 | 1.584 | 2.480 |
+| 256 mixed primitives | 0.334 | 0.467 | 1.490 | 2.381 |
+| 48 filled and outlined paths | 0.456 | 0.638 | 1.597 | 2.486 |
+| 256 spheres | 0.301 | 0.432 | 1.486 | 2.366 |
 
 ![Median and 95th percentile of the update and render interval in Unity](../images/Benchmark.png)
 

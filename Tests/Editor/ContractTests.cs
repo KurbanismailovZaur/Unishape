@@ -244,6 +244,66 @@ namespace Unishape.Tests
         }
 
         [Test]
+        public void SingleDrawDropsUnusedVectorsWhenTheBlockIsRecycled()
+        {
+            var batch = new Batch();
+            var surface = new Surface(BlendMode.Transparent, CompareFunction.LessEqual);
+            batch.Begin(ResourcesCache.Plane, surface, null, false);
+            var paint = Paint.Corners(Color.red, Color.blue, Color.white, Color.green);
+            batch.Add(Matrix4x4.identity, new Ink(Form.Quad, 1, 1, 0, paint, offset: Vector4.one));
+            batch.Upload();
+            foreach (int key in new[] { Keys.Options, Keys.Offset, Keys.B, Keys.C, Keys.D })
+                Assert.IsTrue(batch.Block.HasVector(key));
+
+            batch.Recycle();
+            batch.Begin(ResourcesCache.Plane, surface, null, false);
+            batch.Add(Matrix4x4.identity, Ink.Uniform(new Vector4((float)Form.Path, 0.1f), Color.red));
+            batch.Upload();
+            Assert.AreEqual((Vector4)Color.red, batch.Block.GetVector(Keys.A));
+            Assert.AreEqual((float)Form.Path, batch.Block.GetVector(Keys.Shape).x);
+            foreach (int key in new[] { Keys.Options, Keys.Offset, Keys.B, Keys.C, Keys.D })
+                Assert.IsFalse(batch.Block.HasVector(key));
+        }
+
+        [Test]
+        public void GradientChannelsGrowAfterAUniformBatchAndSurviveFurtherGrowth()
+        {
+            var batch = new Batch();
+            var surface = new Surface(BlendMode.Transparent, CompareFunction.LessEqual);
+            var gradient = Paint.Corners(Color.red, Color.green, Color.blue, Color.white);
+            var varying = new Ink(Form.Disc, 1, 1, 0, gradient);
+            var last = new Ink(Form.Disc, 1, 1, 0, Paint.Corners(Color.white, Color.red, Color.green, Color.blue));
+            var uniform = new Ink(Form.Disc, 1, 1, 0, Color.red);
+            for (int pass = 0; pass < 3; pass++)
+            {
+                batch.Begin(ResourcesCache.Plane, surface, null, false);
+                int count = 8 << pass;
+                int index = pass == 1 ? -1 : count / 2 - 1;
+                for (int i = 0; i < count; i++)
+                {
+                    var value = i == index ? varying : uniform;
+                    if (pass == 2 && i == count - 1) value = last;
+                    batch.Add(Matrix4x4.identity, value);
+                }
+                batch.Upload();
+                if (index >= 0)
+                {
+                    Assert.AreEqual((Vector4)Color.green, batch.Block.GetVectorArray(Keys.B)[index]);
+                    Assert.AreEqual((Vector4)Color.blue, batch.Block.GetVectorArray(Keys.C)[index]);
+                    Assert.AreEqual((Vector4)Color.white, batch.Block.GetVectorArray(Keys.D)[index]);
+                    Assert.AreEqual(0f, batch.Block.GetVectorArray(Keys.Options)[index + 1].w);
+                }
+                if (pass == 2)
+                {
+                    Assert.AreEqual((Vector4)Color.red, batch.Block.GetVectorArray(Keys.B)[count - 1]);
+                    Assert.AreEqual((Vector4)Color.green, batch.Block.GetVectorArray(Keys.C)[count - 1]);
+                    Assert.AreEqual((Vector4)Color.blue, batch.Block.GetVectorArray(Keys.D)[count - 1]);
+                }
+                batch.Recycle();
+            }
+        }
+
+        [Test]
         public void ZeroWidthOutlinesDoNotBecomeSolidFills()
         {
             using (Draw.Command(_camera))

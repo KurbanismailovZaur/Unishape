@@ -7,7 +7,7 @@ namespace Unishape
         public static void Line(Vector3 a, Vector3 b, float thickness, Paint paint) =>
             Stroke(a, b, thickness, paint, _state.Line, _state.Cap, 0);
 
-        private static void Stroke(Vector3 a, Vector3 b, float thickness, Paint paint, LineGeometry geometry, LineEndCap cap, float phase)
+        private static void Stroke(Vector3 a, Vector3 b, float thickness, in Paint paint, LineGeometry geometry, LineEndCap cap, float phase)
         {
             if (thickness <= 0)
                 return;
@@ -17,15 +17,26 @@ namespace Unishape
                 float len = Mathf.Sqrt(dx * dx + dy * dy);
                 if (len <= 0.0000001f)
                     return;
-                dx /= len;
-                dy /= len;
-                var m = new Matrix4x4(new Vector4(dx, dy), new Vector4(-dy, dx), new Vector4(0, 0, 1),
-                    new Vector4((a.x + b.x) * 0.5f, (a.y + b.y) * 0.5f, a.z, 1));
+                float invLength = 1f / len;
+                dx *= invLength;
+                dy *= invLength;
+                var m = new Matrix4x4
+                {
+                    m00 = dx, m10 = dy, m01 = -dy, m11 = dx,
+                    m03 = (a.x + b.x) * 0.5f, m13 = (a.y + b.y) * 0.5f,
+                    m22 = 1, m23 = a.z, m33 = 1
+                };
                 // Преобразуем обе оси из локальной плоскости, сохраняя неравномерный масштаб.
                 if (_state.Transformed)
                     m = _state.Matrix * m;
                 if (_state.UseDashes)
                     Segment(m, len * 0.5f, thickness * 0.5f, paint, cap, phase, 1);
+                else if (paint.Mode == GradientMode.Solid)
+                {
+                    var color = _state.Tinted ? paint.A * _state.Tint : paint.A;
+                    Emit(m, Ink.Uniform(new Vector4((float)Form.Segment, len * 0.5f, thickness * 0.5f, 0),
+                        color, new Vector4((int)cap, 0)));
+                }
                 else
                     Emit(m, new Ink(Form.Segment, len * 0.5f, thickness * 0.5f, 0, Brush(paint), new Vector3((int)cap, 0)));
                 return;

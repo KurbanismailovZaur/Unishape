@@ -236,6 +236,40 @@ namespace Unishape.PlayTests
         }
 
         [UnityTest]
+        public IEnumerator ARecycledGradientDoesNotChangeTheNextLineOrDisc()
+        {
+            yield return null;
+            using (Draw.Command(_camera))
+            {
+                var gradient = Paint.Corners(Color.red, Color.blue, Color.blue, Color.red);
+                Draw.Disc(new Vector3(3, 0), 1.5f, gradient);
+            }
+            Capture();
+            Assert.Greater(Read(2, 0).r, Read(2, 0).b + 0.2f);
+            Assert.Greater(Read(4, 0).b, Read(4, 0).r + 0.2f);
+
+            using (Draw.Command(_camera))
+            {
+                Draw.Tint = Color.green;
+                Draw.LineGeometry = LineGeometry.Flat2D;
+                Draw.LineEndCaps = LineEndCap.Round;
+                Draw.Line(new Vector3(2, 0), new Vector3(4, 0), 0.8f, Color.white);
+            }
+            Capture();
+            Assert.Greater(Read(1.8f, 0).g, 0.5f);
+            Assert.Greater(Read(4.2f, 0).g, 0.5f);
+            var center = Read(3, 0);
+            Assert.Greater(center.g, Mathf.Max(center.r, center.b) + 0.3f);
+            Assert.Less(Read(3, 0.65f).g, 0.25f);
+
+            using (Draw.Command(_camera))
+                Draw.Disc(new Vector3(3, 0), 1.5f, Color.red);
+            Capture();
+            Assert.Greater(Read(4, 0).r, 0.5f);
+            Assert.Less(Read(4, 0).b, 0.25f);
+        }
+
+        [UnityTest]
         public IEnumerator SeparateCamerasDoNotConsumeEachOthersCommands()
         {
             var second = new GameObject("Second camera").AddComponent<Camera>();

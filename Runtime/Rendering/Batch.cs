@@ -36,9 +36,12 @@ namespace Unishape
             Array.Resize(ref _parameters, capacity);
             Array.Resize(ref _offsets, capacity);
             Array.Resize(ref _a, capacity);
-            Array.Resize(ref _b, capacity);
-            Array.Resize(ref _c, capacity);
-            Array.Resize(ref _d, capacity);
+            if (_gradient) Array.Resize(ref _b, capacity);
+            if (_corners)
+            {
+                Array.Resize(ref _c, capacity);
+                Array.Resize(ref _d, capacity);
+            }
         }
 
         private void Write(int index, in Ink ink)
@@ -49,12 +52,32 @@ namespace Unishape
                 return;
             _parameters[index] = ink.Options;
             _offsets[index] = ink.Offset;
+            _offset |= !ink.Offset.Equals(Vector4.zero);
+            if (ink.Options.w == 0)
+                return;
+
+            // Канал читается шейдером только для экземпляра с соответствующим градиентом.
+            if (!_gradient)
+            {
+                if (_b == null || _b.Length < Transforms.Length)
+                    _b = new Vector4[Transforms.Length];
+                _gradient = true;
+            }
             _b[index] = ink.B;
+            if (ink.Options.w != (float)GradientMode.FourCorners)
+                return;
+
+            if (!_corners)
+            {
+                if (_c == null || _c.Length < Transforms.Length)
+                {
+                    _c = new Vector4[Transforms.Length];
+                    _d = new Vector4[Transforms.Length];
+                }
+                _corners = true;
+            }
             _c[index] = ink.C;
             _d[index] = ink.D;
-            _offset |= ink.Offset.sqrMagnitude > 0;
-            _gradient |= ink.Options.w > 0;
-            _corners |= ink.Options.w == (float)GradientMode.FourCorners;
         }
 
         internal void Add(in Matrix4x4 transform, in Ink ink)

@@ -5,100 +5,100 @@
   "cases": {
     "Color": {
       "update_ms": {
-        "median": 0.0763,
-        "p95": 0.1254
+        "median": 0.0739,
+        "p95": 0.1097
       },
       "render_ms": {
-        "median": 0.49415,
-        "p95": 0.7023
+        "median": 0.4612,
+        "p95": 0.6236
       },
       "readback_ms": {
-        "median": 0.65715,
-        "p95": 0.976
+        "median": 0.60185,
+        "p95": 0.9703
       }
     },
     "Resize": {
       "update_ms": {
-        "median": 0.2042,
-        "p95": 0.2971
+        "median": 0.2023,
+        "p95": 0.3118
       },
       "render_ms": {
-        "median": 0.6641,
-        "p95": 0.9263
+        "median": 0.6325,
+        "p95": 0.912
       },
       "readback_ms": {
-        "median": 0.8397,
-        "p95": 1.2524
+        "median": 0.7846,
+        "p95": 1.2954
       }
     },
     "Discs": {
       "update_ms": {
-        "median": 0.1264,
-        "p95": 0.1918
+        "median": 0.1232,
+        "p95": 0.1623
       },
       "render_ms": {
-        "median": 0.3503,
-        "p95": 0.5731
+        "median": 0.3279,
+        "p95": 0.4774
       },
       "readback_ms": {
-        "median": 0.52975,
-        "p95": 0.8753
+        "median": 0.4635,
+        "p95": 0.8857
       }
     },
     "Lines": {
       "update_ms": {
-        "median": 0.1428,
-        "p95": 0.2086
+        "median": 0.1196,
+        "p95": 0.1579
       },
       "render_ms": {
-        "median": 0.3654,
-        "p95": 0.5602
+        "median": 0.3237,
+        "p95": 0.4642
       },
       "readback_ms": {
-        "median": 0.54205,
-        "p95": 0.8504
+        "median": 0.4587,
+        "p95": 0.8912
       }
     },
     "Mixed": {
       "update_ms": {
-        "median": 0.1334,
-        "p95": 0.1986
+        "median": 0.1279,
+        "p95": 0.1683
       },
       "render_ms": {
-        "median": 0.35475,
-        "p95": 0.5563
+        "median": 0.3337,
+        "p95": 0.4674
       },
       "readback_ms": {
-        "median": 0.53715,
-        "p95": 0.8488
+        "median": 0.47525,
+        "p95": 0.8758
       }
     },
     "Paths": {
       "update_ms": {
-        "median": 0.0592,
-        "p95": 0.1172
+        "median": 0.0468,
+        "p95": 0.0978
       },
       "render_ms": {
-        "median": 0.52195,
-        "p95": 0.8121
+        "median": 0.4557,
+        "p95": 0.6383
       },
       "readback_ms": {
-        "median": 0.74065,
-        "p95": 1.1566
+        "median": 0.6103,
+        "p95": 1.0387
       }
     },
     "Spheres": {
       "update_ms": {
-        "median": 0.1009,
-        "p95": 0.1594
+        "median": 0.10105,
+        "p95": 0.137
       },
       "render_ms": {
-        "median": 0.31795,
-        "p95": 0.5166
+        "median": 0.3007,
+        "p95": 0.4322
       },
       "readback_ms": {
-        "median": 0.5451,
-        "p95": 0.8598
+        "median": 0.4636,
+        "p95": 0.8812
       }
     }
   }

@@ -16,7 +16,7 @@ namespace Unishape
                 return;
             var layer = Current();
             layer.Retain(buffer);
-            layer.Append(buffer.Mesh, _state.Surface, null, _state.Matrix, new Ink(Form.Mesh, 0, 0, 0, color * _state.Tint));
+            layer.Append(buffer.Mesh, _state.Surface, null, _state.Matrix, Ink.Uniform(new Vector4((float)Form.Mesh, 0), _state.Tinted ? color * _state.Tint : color));
         }
 
         public static void Polyline(PolylinePath path, bool closed, float thickness, Color color)
@@ -48,8 +48,9 @@ namespace Unishape
                 return;
             var layer = Current();
             layer.Retain(buffer);
-            float width = Width(thickness, _state.Matrix.GetColumn(3));
-            layer.Append(buffer.Mesh, _state.Surface, null, _state.Matrix, new Ink(Form.Path, width * 0.5f, 0, 0, color * _state.Tint));
+            float width = _state.Space == ThicknessSpace.Meters ? thickness : Width(thickness, _state.Matrix.GetColumn(3));
+            var shape = new Vector4((float)Form.Path, width * 0.5f);
+            layer.Append(buffer.Mesh, _state.Surface, null, _state.Matrix, Ink.Uniform(shape, _state.Tinted ? color * _state.Tint : color));
         }
     }
 }

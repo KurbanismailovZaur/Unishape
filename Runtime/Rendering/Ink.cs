@@ -34,13 +34,23 @@ namespace Unishape
             A = ResourcesCache.Linear ? color.linear : color
         };
 
+        internal static Ink Uniform(Vector4 shape, Color color, Vector4 options = default) => new()
+        {
+            Shape = shape,
+            Options = options,
+            A = ResourcesCache.Linear ? color.linear : color
+        };
+
+        // У одиночной команды блок всегда пуст. Не передаём нулевые параметры и неиспользуемые цвета.
         internal void Write(MaterialPropertyBlock block)
         {
             block.SetVector(Keys.Shape, Shape);
-            block.SetVector(Keys.Options, Options);
-            block.SetVector(Keys.Offset, Offset);
             block.SetVector(Keys.A, A);
+            if (!Options.Equals(Vector4.zero)) block.SetVector(Keys.Options, Options);
+            if (!Offset.Equals(Vector4.zero)) block.SetVector(Keys.Offset, Offset);
+            if (Options.w == 0) return;
             block.SetVector(Keys.B, B);
+            if (Options.w != (float)GradientMode.FourCorners) return;
             block.SetVector(Keys.C, C);
             block.SetVector(Keys.D, D);
         }
