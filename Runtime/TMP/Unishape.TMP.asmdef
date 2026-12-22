@@ -1,0 +1,19 @@
+{
+    "name": "Unishape.TMP",
+    "rootNamespace": "Unishape",
+    "references": [
+        "Unishape",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI"
+    ],
+    "defineConstraints": [
+        "UNISHAPE_TMP"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.ugui",
+            "expression": "2.0.0",
+            "define": "UNISHAPE_TMP"
+        }
+    ]
+}

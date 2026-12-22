@@ -1,0 +1,19 @@
+{
+    "name": "Unishape.HDRP",
+    "rootNamespace": "Unishape",
+    "references": [
+        "Unishape",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.HighDefinition.Runtime"
+    ],
+    "defineConstraints": [
+        "UNISHAPE_HDRP"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.render-pipelines.high-definition",
+            "expression": "17.7.0",
+            "define": "UNISHAPE_HDRP"
+        }
+    ]
+}

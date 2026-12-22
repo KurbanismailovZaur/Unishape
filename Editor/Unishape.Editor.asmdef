@@ -1,0 +1,10 @@
+{
+    "name": "Unishape.Editor",
+    "rootNamespace": "Unishape.Editor",
+    "references": [
+        "Unishape"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ]
+}

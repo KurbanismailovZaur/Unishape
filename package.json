@@ -1,0 +1,40 @@
+{
+  "name": "com.codomaster.unishape",
+  "version": "1.0.0",
+  "displayName": "Unishape",
+  "description": "Instanced vector graphics, editable geometry, reusable paths and 3D primitives for Unity 6.7 in URP and HDRP.",
+  "unity": "6000.7",
+  "category": "Rendering",
+  "license": "MIT",
+  "author": {
+    "name": "Codomaster",
+    "email": "codomaster.me@gmail.com",
+    "url": "https://codomaster.tilda.ws/"
+  },
+  "documentationUrl": "https://mashabela.notion.site/Unishape-43eb35befbee80aeb2a8cba57f03f738",
+  "changelogUrl": "https://github.com/KurbanismailovZaur/Unishape/blob/v1.0.0/CHANGELOG.md",
+  "licensesUrl": "https://github.com/KurbanismailovZaur/Unishape/blob/v1.0.0/LICENSE.md",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KurbanismailovZaur/Unishape.git"
+  },
+  "keywords": [
+    "graphics",
+    "sdf",
+    "procedural-drawing",
+    "urp",
+    "hdrp",
+    "vector",
+    "procedural"
+  ],
+  "dependencies": {
+    "com.unity.render-pipelines.core": "17.7.0"
+  },
+  "samples": [
+    {
+      "displayName": "Vector Gallery",
+      "description": "A reusable path, a progress ring and 16 parametric symbols. Attach VectorGallery to a GameObject in a scene with a camera.",
+      "path": "Samples~/VectorGallery"
+    }
+  ]
+}

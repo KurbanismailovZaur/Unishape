@@ -1,0 +1,7 @@
+{
+    "name": "Unishape",
+    "rootNamespace": "Unishape",
+    "references": [
+        "Unity.RenderPipelines.Core.Runtime"
+    ]
+}

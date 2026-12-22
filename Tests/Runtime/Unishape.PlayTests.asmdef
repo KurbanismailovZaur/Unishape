@@ -1,0 +1,15 @@
+{
+    "name": "Unishape.PlayTests",
+    "rootNamespace": "Unishape.PlayTests",
+    "references": [
+        "Unishape"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ],
+    "includePlatforms": [],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ]
+}

@@ -1,0 +1,23 @@
+{
+    "name": "Unishape.URP.Editor",
+    "rootNamespace": "Unishape.Editor",
+    "references": [
+        "Unishape",
+        "Unishape.URP",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.RenderPipelines.Core.Runtime"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "defineConstraints": [
+        "UNISHAPE_URP"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.render-pipelines.universal",
+            "expression": "17.7.0",
+            "define": "UNISHAPE_URP"
+        }
+    ]
+}

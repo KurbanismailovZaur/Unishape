@@ -1,0 +1,17 @@
+{
+    "name": "Unishape.Tests",
+    "rootNamespace": "Unishape.Tests",
+    "references": [
+        "Unishape"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ]
+}
